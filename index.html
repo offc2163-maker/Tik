@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="IMPOSSIBLE — تجهيز الفيديو لتيك توك">
+<title>IMPOSSIBLE | Video Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--card:#121c30;--line:#293750;--text:#f4f7ff;--muted:#a9b5c9;--blue:#3985ff;--violet:#7557ed;--green:#29c78a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#1a2d4c 0,transparent 48%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+.wrap{width:min(900px,100%);margin:auto;padding:20px 14px 50px}.brand{text-align:center;padding:18px 0 22px}.logo{font-size:clamp(36px,9vw,62px);font-weight:900;letter-spacing:5px;background:linear-gradient(100deg,#fff,#8ebaff,#a58aff);background-clip:text;color:transparent}.tag{color:var(--muted);margin-top:4px}.card{background:linear-gradient(145deg,rgba(23,35,58,.96),rgba(14,23,40,.97));border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 18px 55px #0003}
+.drop{border:2px dashed #536b91;border-radius:18px;padding:30px 14px;text-align:center;cursor:pointer;background:#0b1425}.drop.over{border-color:#70aaff;background:#122441}.drop b{display:block;font-size:20px}.muted{color:var(--muted);font-size:13px}.filebox{display:none;gap:14px;align-items:center;margin-top:16px}.filebox.show{display:flex}.preview{width:100px;height:145px;object-fit:contain;background:#000;border-radius:12px}.filedata{min-width:0;flex:1}.filename{overflow-wrap:anywhere;direction:ltr;text-align:left;font-weight:700}.btn{display:inline-flex;justify-content:center;align-items:center;text-align:center;border:0;border-radius:13px;padding:13px 16px;color:white;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(110deg,var(--violet),var(--blue));min-height:48px;text-decoration:none}.btn.secondary{background:#1d2c45;border:1px solid #354968}.btn.green{background:linear-gradient(110deg,#087d64,#20b889)}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.tabs{display:flex;gap:9px;margin-bottom:16px}.tab{flex:1;border:1px solid var(--line);border-radius:12px;background:#0d1728;color:var(--muted);padding:12px;font-weight:800}.tab.active{background:#263c62;color:#fff;border-color:#588de0}label{display:block;font-weight:700;margin:13px 0 6px}select,input[type=checkbox]{accent-color:#638eff}select{width:100%;padding:12px;border-radius:11px;background:#0b1424;color:#fff;border:1px solid #344765;font-size:15px}.check{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:500}.check input{width:19px;height:19px}.status{margin-top:14px;color:#d3def1;min-height:28px}.progress{height:10px;background:#080e19;border-radius:20px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:linear-gradient(90deg,#7655ed,#37a4ff,#3de0b2);transition:width .25s}.hidden{display:none!important}.result{display:none;margin-top:17px;padding:15px;border-radius:15px;background:#102b2b;border:1px solid #287a68}.result.show{display:block}.result a{margin-top:10px;width:100%}.warning{border-right:3px solid #e3aa4c;padding:10px 12px;color:#d5dced;background:#201c17;border-radius:9px;margin-top:14px;font-size:12px}.small{text-align:center;color:#8391a7;font-size:12px;margin-top:20px}.tip{padding:11px 13px;background:#0d1d31;border:1px solid #294361;border-radius:12px;color:#c5d6ed;font-size:13px;margin:12px 0}
+@media(max-width:520px){.wrap{padding:10px 11px 35px}.card{padding:15px;border-radius:18px}.filebox{align-items:flex-start}.preview{width:82px;height:125px}.row{flex-direction:column}.btn{width:100%}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="brand"><div class="logo">IMPOSSIBLE</div><div class="tag">استوديو تجهيز الفيديو للنشر</div></header>
+
+<section class="card">
+ <div id="drop" class="drop" role="button" tabindex="0" aria-label="اختر فيديو">
+  <div style="font-size:36px">⇧</div><b>اضغط لاختيار الفيديو</b>
+  <span class="muted">MP4 • MOV • MKV • WEBM — اختر المقطع من جهازك</span>
+ </div>
+ <input id="file" type="file" accept="video/*,.mkv,.mov,.mp4,.webm,.m4v" hidden>
+ <div id="filebox" class="filebox">
+  <video id="preview" class="preview" controls playsinline preload="metadata"></video>
+  <div class="filedata"><div id="filename" class="filename"></div><div id="fileinfo" class="muted"></div><button id="remove" class="btn secondary" style="margin-top:10px">إزالة المقطع</button></div>
+ </div>
+ <div class="tip">لأفضل توافق مع تيك توك: فيديو عمودي 9:16، بصيغة MP4، وترميز H.264 مع صوت AAC.</div>
+</section>
+
+<section class="card">
+ <h2 style="margin:0 0 12px">إعدادات المعالجة</h2>
+ <div class="tabs"><button id="qualityTab" class="tab active">تحسين وتجهيز</button><button id="copyTab" class="tab">نسخ سريع</button></div>
+ <div id="qualitySettings">
+  <label for="quality">الجودة</label>
+  <select id="quality"><option value="18">عالية جداً (موصى بها)</option><option value="16">قصوى — معالجة أبطأ وحجم أكبر</option><option value="21">متوازنة — حجم أقل</option></select>
+  <label for="speed">سرعة الترميز</label>
+  <select id="speed"><option value="veryfast">سريع (موصى به)</option><option value="ultrafast">الأسرع — حجم أكبر</option><option value="fast">أبطأ — ضغط أفضل</option></select>
+  <label for="fps">الإطارات في الثانية</label>
+  <select id="fps"><option value="60">60 FPS</option><option value="source">الحفاظ على معدل المصدر</option><option value="30">30 FPS</option></select>
+  <label for="resolution">الدقة القصوى</label>
+  <select id="resolution"><option value="1080">حتى 1080p عمودي/أفقي</option><option value="source">الحفاظ على دقة المصدر</option><option value="720">حتى 720p</option></select>
+  <label class="check"><input id="sharpen" type="checkbox"> حدّة خفيفة (قد تزيد ظهور التشويش)</label>
+ </div>
+ <div id="copySettings" class="hidden"><p class="muted">ينقل الفيديو كما هو إلى MP4 عندما يكون الترميز متوافقاً. هذا الخيار أسرع عادةً لكنه لا يحسّن الصورة ولا يضمن التحويل لكل صيغة.</p></div>
+ <div class="row" style="margin-top:18px"><button id="start" class="btn" disabled>ابدأ المعالجة</button><button id="cancel" class="btn secondary" disabled>إلغاء</button></div>
+ <div id="status" class="status" aria-live="polite">اختر مقطعاً للبدء.</div>
+ <div class="progress"><div id="bar" class="bar"></div></div>
+ <div id="result" class="result"><b>اكتملت المعالجة</b><div id="resultInfo" class="muted"></div><a id="download" class="btn green" download="IMPOSSIBLE_TikTok.mp4">تحميل الفيديو الجاهز</a></div>
+ <div class="row" style="margin-top:12px"><a class="btn secondary" href="https://www.tiktok.com/upload" target="_blank" rel="noopener">فتح متصفح رفع تيك توك ↗</a></div>
+ <div class="warning">زر تيك توك يفتح صفحة الرفع الرسمية في نافذة جديدة؛ بعد تنزيل الفيديو ارفعه يدوياً من هناك. الموقع لا يستطيع تسجيل الدخول أو النشر نيابةً عنك. تحويل فيديو أقل من 60 إطاراً إلى 60 FPS يكرر بعض الإطارات ولا يصنع حركة حقيقية جديدة. المعالجة محلية داخل جهازك. محرك المعالجة يحتاج تحميل أولي كبير (نحو 31 ميجابايت)، وقد يقيّد iOS الملفات الكبيرة بسبب الذاكرة.</div>
+</section>
+<div class="small">IMPOSSIBLE — المعالجة تتم داخل متصفحك ولا نرفع الفيديو إلى خادم الموقع.</div>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+let selected=null, ffmpeg=null, loaded=false, busy=false, cancelled=false, mode='quality', inputUrl=null, outputUrl=null;
+const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+function setStatus(t,p){$('status').textContent=t;if(p!==undefined)$('bar').style.width=Math.max(0,Math.min(100,p))+'%'}
+function sizeText(n){return n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'}
+function clearResult(){if(outputUrl)URL.revokeObjectURL(outputUrl);outputUrl=null;$('result').classList.remove('show')}
+function selectFile(f){
+ if(!f)return;
+ if(!f.type.startsWith('video/')&&!/\.(mp4|mov|mkv|webm|m4v)$/i.test(f.name)){alert('الملف المحدد ليس فيديو مدعوماً.');return}
+ if(apple&&f.size>120*1048576&&!confirm('حجم الفيديو '+sizeText(f.size)+' كبير جداً على ذاكرة الآيفون. قد تتوقف الصفحة. هل تريد المتابعة؟'))return;
+ selected=f;clearResult();if(inputUrl)URL.revokeObjectURL(inputUrl);inputUrl=URL.createObjectURL(f);$('preview').src=inputUrl;
+ $('filename').textContent=f.name;$('fileinfo').textContent=sizeText(f.size)+' • '+(f.type||'Video');$('filebox').classList.add('show');$('start').disabled=false;setStatus('تم اختيار الفيديو. اضغط ابدأ المعالجة.',0);
+}
+const picker=$('file'),drop=$('drop');
+drop.onclick=()=>picker.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();picker.click()}};
+picker.onchange=e=>{selectFile(e.target.files?.[0]);picker.value=''};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');selectFile(e.dataTransfer.files?.[0])};
+$('remove').onclick=()=>{if(busy)return;selected=null;$('filebox').classList.remove('show');$('start').disabled=true;$('preview').removeAttribute('src');if(inputUrl)URL.revokeObjectURL(inputUrl);inputUrl=null;clearResult();setStatus('تمت إزالة المقطع.',0)};
+function setMode(m){mode=m;$('qualityTab').classList.toggle('active',m==='quality');$('copyTab').classList.toggle('active',m==='copy');$('qualitySettings').classList.toggle('hidden',m!=='quality');$('copySettings').classList.toggle('hidden',m!=='copy');$('start').textContent=m==='copy'?'نسخ سريع إلى MP4':'ابدأ المعالجة'}
+$('qualityTab').onclick=()=>setMode('quality');$('copyTab').onclick=()=>setMode('copy');
+
+async function importWithFallback(path){
+ const urls=[
+  'https://cdn.jsdelivr.net/npm/'+path,
+  'https://unpkg.com/'+path
+ ];
+ let lastError;
+ for(const url of urls){
+  try{return await import(url)}catch(e){lastError=e;console.warn('Import failed:',url,e)}
+ }
+ throw new Error('تعذر تحميل مكتبات الموقع من شبكتي التوزيع. تحقق من الاتصال أو جرّب شبكة أخرى. التفاصيل: '+(lastError?.message||'فشل التحميل'));
+}
+function withTimeout(promise,ms,label){
+ let timer;
+ return Promise.race([
+  promise,
+  new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' — انتهت مهلة الاتصال. أعد المحاولة أو بدّل الشبكة.')),ms)})
+ ]).finally(()=>clearTimeout(timer));
+}
+async function loadFFmpeg(){
+ if(loaded)return;
+ setStatus('الخطوة 1/3: تحميل مكتبات التحكم...',2);
+ const mod=await withTimeout(importWithFallback('@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js'),45000,'تحميل مكتبة FFmpeg');
+ const util=await withTimeout(importWithFallback('@ffmpeg/util@0.12.1/dist/esm/index.js'),45000,'تحميل أدوات الفيديو');
+ const {FFmpeg}=mod;const {toBlobURL,fetchFile}=util;
+ const attachEngineEvents=engine=>{
+  engine.on('log',({message})=>{if(message)console.debug('[IMPOSSIBLE FFmpeg]',message)});
+  engine.on('progress',({progress})=>{
+   if(!cancelled&&Number.isFinite(progress)){
+    const pct=Math.max(8,Math.min(96,Math.round(progress*100)));
+    setStatus('الخطوة 3/3: معالجة الفيديو '+pct+'%',pct);
+   }
+  });
+ };
+ ffmpeg=new FFmpeg();attachEngineEvents(ffmpeg);
+ const cdns=[
+  'https://cdn.jsdelivr.net/npm',
+  'https://unpkg.com'
+ ];
+ let lastError=null, success=false;
+ for(const cdn of cdns){
+  try{
+   setStatus('الخطوة 1/3: تحميل محرك الفيديو من '+(cdn.includes('jsdelivr')?'الخادم الأول':'الخادم الاحتياطي')+'...',4);
+   const base=cdn+'/@ffmpeg/core@0.12.10/dist/umd';
+   const [coreURL,wasmURL]=await withTimeout(Promise.all([
+    toBlobURL(base+'/ffmpeg-core.js','text/javascript'),
+    toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')
+   ]),150000,'تحميل محرك الفيديو (قد يصل حجمه إلى 31 ميجابايت)');
+   // FFmpeg's default class worker resolves relative to the CDN module URL.
+   // A module-worker bootstrap Blob makes the worker same-origin while importing
+   // the official worker module and its dependencies from the selected CDN.
+   const workerEntry=cdn+'/@ffmpeg/ffmpeg@0.12.10/dist/esm/worker.js';
+   const workerBlob=new Blob([`import ${JSON.stringify(workerEntry)};`],{type:'text/javascript'});
+   const classWorkerURL=URL.createObjectURL(workerBlob);
+   try{
+    setStatus('الخطوة 1/3: تشغيل محرك الفيديو...',7);
+    await withTimeout(ffmpeg.load({coreURL,wasmURL,classWorkerURL}),90000,'تشغيل محرك الفيديو');
+    success=true;
+    break;
+   }finally{
+    // Keep the worker bootstrap alive for the lifetime of this engine.
+    if(success)window.__impossibleWorkerURL=classWorkerURL;
+    else URL.revokeObjectURL(classWorkerURL);
+   }
+  }catch(e){lastError=e;console.error('FFmpeg CDN failed:',cdn,e);try{ffmpeg?.terminate()}catch{}ffmpeg=new FFmpeg();attachEngineEvents(ffmpeg);}
+ }
+ if(!success){ffmpeg=null;throw new Error('تعذر تشغيل محرك الفيديو بعد تجربة الخادم الأساسي والاحتياطي. قد يكون Safari أو الشبكة يحجبان ملفات WebAssembly/Workers. التفاصيل: '+(lastError?.message||'خطأ غير معروف'))}
+ loaded=true;
+ window.__impossibleFetchFile=fetchFile;
+ setStatus('اكتمل تحميل محرك الفيديو. جارٍ تجهيز المقطع...',9);
+}
+async function stopEngine(){try{ffmpeg?.terminate()}catch{}ffmpeg=null;loaded=false;if(window.__impossibleWorkerURL){URL.revokeObjectURL(window.__impossibleWorkerURL);window.__impossibleWorkerURL=null}}
+$('cancel').onclick=async()=>{if(!busy)return;cancelled=true;setStatus('جارٍ إيقاف المحرك...',0);await stopEngine();busy=false;$('cancel').disabled=true;$('start').disabled=!selected;setStatus('تم الإلغاء. يمكنك المحاولة مجدداً.',0)};
+$('start').onclick=async()=>{
+ if(!selected||busy)return;
+ busy=true;cancelled=false;$('start').disabled=true;$('cancel').disabled=false;clearResult();setStatus('بدء تجهيز المعالجة...',1);
+ const ext=(selected.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const input='source.'+ext,output='impossible_ready.mp4';
+ try{
+  await loadFFmpeg();if(cancelled)return;
+  const fetchFile=window.__impossibleFetchFile;
+  if(typeof fetchFile!=='function')throw new Error('لم تجهز أداة قراءة الفيديو. أعد تحميل الصفحة.');
+  setStatus('الخطوة 2/3: نقل الفيديو إلى محرك المعالجة...',6);
+  await ffmpeg.writeFile(input,await fetchFile(selected));
+  const args=['-hide_banner','-i',input,'-map','0:v:0','-map','0:a?','-sn','-dn','-movflags','+faststart'];
+  if(mode==='copy'){args.push('-c','copy','-f','mp4',output)}
+  else{
+   const crf=$('quality').value,preset=$('speed').value,fps=$('fps').value,res=$('resolution').value;
+   args.push('-c:v','libx264','-preset',preset,'-crf',crf,'-pix_fmt','yuv420p');
+   const filters=[];
+   if(res!=='source'){const max=res==='1080'?1920:1280;filters.push(`scale=w='min(iw,${max})':h='min(ih,${max})':force_original_aspect_ratio=decrease:force_divisible_by=2`)}
+   if(fps!=='source')filters.push('fps='+fps);
+   if($('sharpen').checked)filters.push('unsharp=5:5:0.30:3:3:0.0');
+   if(filters.length)args.push('-vf',filters.join(','));
+   args.push('-c:a','aac','-b:a','160k','-ar','48000','-f','mp4',output);
+  }
+  setStatus('الخطوة 3/3: بدأ الترميز. اترك الصفحة مفتوحة...',10);
+  const code=await ffmpeg.exec(args);
+  if(cancelled)return;
+  if(code!==0)throw new Error('فشل الترميز. قد لا يدعم الملف هذا الترميز؛ جرّب MP4 أو وضع النسخ السريع.');
+  const data=await ffmpeg.readFile(output);
+  const blob=new Blob([data],{type:'video/mp4'});
+  if(!blob.size)throw new Error('الناتج فارغ؛ لم تكتمل المعالجة.');
+  outputUrl=URL.createObjectURL(blob);$('download').href=outputUrl;$('resultInfo').textContent='الحجم النهائي: '+sizeText(blob.size)+' • MP4 / H.264';$('result').classList.add('show');setStatus('اكتملت المعالجة بنجاح. حمّل الفيديو ثم افتح تيك توك.',100);
+ }catch(err){if(!cancelled){console.error(err);setStatus(err?.message||'حدث خطأ غير معروف. جرّب ملفاً أصغر.',0)}}
+ finally{
+  if(ffmpeg&&loaded){try{await ffmpeg.deleteFile(input)}catch{}try{await ffmpeg.deleteFile(output)}catch{}}
+  busy=false;$('cancel').disabled=true;$('start').disabled=!selected;
+ }
+};
+</script>
+</body>
+</html>
