@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>PIXELFORGE — استوديو تجهيز الفيديو</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#172235;--line:#26354b;--txt:#f4f7fb;--muted:#9aabc1;--a:#7c5cff;--b:#25d6c2;--danger:#ff667d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#29215c 0,transparent 36%),radial-gradient(ellipse at 0 40%,#0c3440 0,transparent 28%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:26px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}.brand{font-weight:900;letter-spacing:1.5px;font-size:19px}.brand span{color:var(--b)}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--muted);font-size:12px}
+.hero{text-align:center;margin:22px auto 28px;max-width:720px}.eyebrow{color:var(--b);font-weight:700;font-size:13px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.12;margin:12px 0}.hero p{color:var(--muted);line-height:1.8;margin:0}
+.card{background:linear-gradient(145deg,rgba(23,34,53,.96),rgba(14,22,36,.96));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0004;margin:18px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{background:#0c1422;color:var(--muted);border:1px solid var(--line);padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:700}.tab.active{background:linear-gradient(110deg,#6d50ed,#278dba);color:white;border-color:transparent}
+.drop{border:1.5px dashed #526987;border-radius:18px;text-align:center;padding:34px 15px;background:#0b1422;cursor:pointer;transition:.2s}.drop.over{border-color:var(--b);background:#10282c}.drop .icon{font-size:38px}.drop h3{margin:10px 0 5px}.drop p{color:var(--muted);font-size:13px;margin:0}.drop input{display:none}
+.filebox{display:none;margin-top:16px;gap:16px;align-items:center;flex-wrap:wrap}.filebox.show{display:flex}.filebox video{width:150px;max-height:190px;background:#000;border-radius:12px}.filemeta{flex:1;min-width:180px}.filemeta strong{display:block;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.field{background:#0d1727;border:1px solid var(--line);border-radius:14px;padding:13px}.field label{display:block;font-size:13px;color:#c8d4e4;margin-bottom:9px}.field select,.field input[type=number]{width:100%;background:#172438;color:white;border:1px solid #34445b;border-radius:9px;padding:11px;font:inherit;outline:none}.check{display:flex;gap:10px;align-items:center;color:#d7e2ef;font-size:13px;margin:12px 0}.check input{accent-color:var(--a);width:17px;height:17px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer}.primary{background:linear-gradient(110deg,#7657ff,#287fce);color:white;flex:1}.secondary{background:#1a2940;color:#dce8f6;border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.progress{display:none;margin-top:18px}.progress.show{display:block}.bar{height:9px;background:#25344a;border-radius:99px;overflow:hidden;margin:9px 0}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .2s}.status{font-size:13px;color:var(--muted)}
+.result{display:none;margin-top:18px;padding:16px;border:1px solid #23665f;background:#0c2729;border-radius:14px}.result.show{display:block}.result a{color:#7ef2dc;font-weight:800}
+.notice{font-size:12px;color:var(--muted);line-height:1.8;margin-top:18px}.section-title{font-size:18px;margin:0 0 12px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature{padding:16px;border-radius:15px;background:#101b2b;border:1px solid var(--line)}.feature b{display:block;margin-bottom:7px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+footer{text-align:center;color:#74859b;font-size:12px;margin-top:28px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.card{padding:15px}.wrap{padding:18px 12px 40px}.hero{margin-top:10px}.filebox video{width:110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">PIXEL<span>FORGE</span> <small style="color:#8fa1b8;font-size:10px">STUDIO</small></div><div class="pill">معالجة محلية • خصوصية الفيديو</div></header>
+<section class="hero"><div class="eyebrow">VIDEO PREP • TIKTOK READY</div><h1>خلّ مقطعك جاهز<br>بأفضل إعدادات ممكنة</h1><p>تحويل وتنسيق الفيديو، ضبط معدل البت والفريمات، وتجهيز MP4 للنشر — من جهازك مباشرة.</p></section>
+
+<section class="card">
+<div class="tabs"><button class="tab active" id="qualityTab">تحسين وتجهيز</button><button class="tab" id="copyTab">نسخ بدون إعادة ترميز</button></div>
+<div class="drop" id="drop"><div class="icon">⇧</div><h3>اسحب الفيديو هنا أو اضغط للاختيار</h3><p>MP4 • MOV • MKV • WEBM وغيرها — الحد يعتمد على ذاكرة جهازك</p><input id="file" type="file" accept="video/*"></div>
+<div class="filebox" id="filebox"><video id="preview" controls playsinline></video><div class="filemeta"><strong id="filename">—</strong><div class="muted" id="fileinfo">—</div><button class="btn secondary" id="remove" style="margin-top:8px;padding:8px 12px">إزالة المقطع</button></div></div>
+
+<div id="qualitySettings">
+<div class="grid">
+<div class="field"><label for="preset">ملف الإعداد</label><select id="preset"><option value="balanced">متوازن — مناسب لمعظم المقاطع</option><option value="high" selected>جودة عالية — موصى به</option><option value="max">أعلى جودة — ملف أكبر</option><option value="small">حجم أقل</option></select></div>
+<div class="field"><label for="fps">معدل الإطارات</label><select id="fps"><option value="source">الأصلي (بدون تغيير)</option><option value="30">30 FPS</option><option value="60">60 FPS</option></select></div>
+<div class="field"><label for="resolution">الدقة القصوى</label><select id="resolution"><option value="source">الأصلية</option><option value="1080">حتى 1080p</option><option value="1440">حتى 1440p</option></select></div>
+<div class="field"><label for="bitrate">معدل البت</label><select id="bitrate"><option value="auto">تلقائي حسب ملف الجودة</option><option value="8">8 Mbps</option><option value="12">12 Mbps</option><option value="20">20 Mbps</option><option value="35">35 Mbps</option><option value="50">50 Mbps</option></select></div>
+</div>
+<label class="check"><input type="checkbox" id="sharpen"> تحسين حدّة خفيف (قد يبرز التشويش)</label>
+<label class="check"><input type="checkbox" id="audio" checked> تحسين توافق الصوت AAC 48kHz</label>
+</div>
+<div id="copySettings" style="display:none"><p class="muted">ينقل مسارات الفيديو والصوت كما هي إلى حاوية MP4 عند توافقها. لا يرفع الدقة ولا يصنع تفاصيل مفقودة، وقد لا تعمل بعض الترميزات داخل MP4.</p></div>
+<div class="actions"><button class="btn primary" id="start" disabled>ابدأ المعالجة</button><button class="btn secondary" id="cancel" disabled>إلغاء</button></div>
+<div class="progress" id="progress"><div class="status" id="status">جارٍ تجهيز المحرك...</div><div class="bar"><i id="bar"></i></div></div>
+<div class="result" id="result"><b>تم تجهيز الفيديو ✓</b><p class="muted" id="resultInfo"></p><a id="download" download="pixelforge_tiktok.mp4">تحميل الفيديو الجاهز</a></div>
+<p class="notice">ملاحظة للأجهزة: معالجة الفيديو تستهلك ذاكرة ومعالج الجهاز؛ على الآيفون ابدأ بمقطع قصير أو ملف صغير، واترك الصفحة مفتوحة أثناء العمل. يحتاج الموقع اتصالاً بالإنترنت لتحميل محرك FFmpeg أول مرة. مهم: إعادة الترميز قد تغيّر الجودة؛ اختر «نسخ بدون إعادة ترميز» إذا تبي تتجنب خسارة الترميز قدر الإمكان. لا توجد أداة تقدر تضمن منع ضغط تيك توك بعد الرفع أو ضمان المشاهدات. ملفاتك لا تُرسل إلى خادم هذا الموقع؛ المعالجة تتم داخل المتصفح باستخدام FFmpeg.wasm.</p>
+</section>
+
+<section class="card"><h2 class="section-title">وش يقدّم الاستوديو؟</h2><div class="features"><div class="feature"><b>🎞 تحكم بالفريمات</b><p>حافظ على FPS الأصلي أو جهّز نسخة 30/60 إطار حسب المصدر.</p></div><div class="feature"><b>⚙️ ترميز متوافق</b><p>إعداد MP4 بترميز H.264 وصوت AAC وتوافق أوسع مع المنصات.</p></div><div class="feature"><b>🔒 خصوصية محلية</b><p>الفيديو يبقى على جهازك ولا يتم رفعه إلى خادم الموقع.</p></div></div></section>
+<footer>PIXELFORGE STUDIO • أداة مستقلة لتجهيز الفيديو</footer>
+</div>
+<script type="module">
+import { FFmpeg } from 'https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js';
+import { fetchFile, toBlobURL } from 'https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/index.js';
+
+const $=id=>document.getElementById(id);
+let selected=null, ffmpeg=null, inputUrl=null, outputUrl=null, mode='quality', abort=false, loaded=false;
+const drop=$('drop'), fileInput=$('file');
+function fmt(n){if(!Number.isFinite(n))return '—';return n<1024*1024?(n/1024).toFixed(1)+' KB':(n/1024/1024).toFixed(1)+' MB'}
+function setStatus(s,p){$('status').textContent=s;if(p!==undefined)$('bar').style.width=Math.max(0,Math.min(100,p))+'%'}
+function clearOutput(){if(outputUrl)URL.revokeObjectURL(outputUrl);outputUrl=null;$('result').classList.remove('show')}
+function choose(f){if(!f)return;if(!f.type.startsWith('video/')&&!/\.(mp4|mov|mkv|webm|m4v|avi)$/i.test(f.name)){alert('اختر ملف فيديو صالح.');return}
+ selected=f;clearOutput();if(inputUrl)URL.revokeObjectURL(inputUrl);inputUrl=URL.createObjectURL(f);$('preview').src=inputUrl;$('filename').textContent=f.name;$('fileinfo').textContent=fmt(f.size)+' • '+(f.type||'صيغة فيديو');$('filebox').classList.add('show');$('start').disabled=false}
+drop.addEventListener('click',()=>fileInput.click());fileInput.addEventListener('change',e=>choose(e.target.files[0]));
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});drop.addEventListener('dragleave',()=>drop.classList.remove('over'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');choose(e.dataTransfer.files[0])});
+$('remove').onclick=()=>{selected=null;fileInput.value='';$('filebox').classList.remove('show');$('start').disabled=true;clearOutput();if(inputUrl)URL.revokeObjectURL(inputUrl)};
+function setMode(m){mode=m;$('qualityTab').classList.toggle('active',m==='quality');$('copyTab').classList.toggle('active',m==='copy');$('qualitySettings').style.display=m==='quality'?'block':'none';$('copySettings').style.display=m==='copy'?'block':'none';$('start').textContent=m==='copy'?'نسخ إلى MP4 بدون إعادة ترميز':'ابدأ المعالجة'}
+$('qualityTab').onclick=()=>setMode('quality');$('copyTab').onclick=()=>setMode('copy');
+async function engine(){if(loaded)return;setStatus('تحميل محرك معالجة الفيديو...',2);ffmpeg=new FFmpeg();ffmpeg.on('progress',({progress})=>{if(!abort)setStatus('جارٍ معالجة الفيديو...',Math.round(progress*100))});ffmpeg.on('log',({message})=>{if(message.includes('Error'))setStatus(message)});const base='https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';await ffmpeg.load({coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')});loaded=true}
+$('cancel').onclick=()=>{abort=true;try{ffmpeg?.terminate()}catch{};ffmpeg=null;loaded=false;$('cancel').disabled=true;$('start').disabled=!selected;setStatus('تم إلغاء المعالجة.')}
+$('start').onclick=async()=>{
+ if(!selected)return;abort=false;$('start').disabled=true;$('cancel').disabled=false;$('progress').classList.add('show');clearOutput();
+ const ext=(selected.name.split('.').pop()||'mp4').toLowerCase(), inName='input.'+ext, outName='pixelforge_output.mp4';
+ try{
+ await engine();if(abort)return;setStatus('قراءة الفيديو...',5);await ffmpeg.writeFile(inName,await fetchFile(selected));
+ let args=['-i',inName,'-map','0:v:0','-map','0:a?','-movflags','+faststart'];
+ if(mode==='copy'){args.push('-c','copy','-tag:v','avc1','-f','mp4',outName)}
+ else{
+ const preset=$('preset').value;let crf=preset==='max'?'15':preset==='high'?'18':preset==='small'?'23':'20';
+ let rate=$('bitrate').value;if(rate==='auto')rate=preset==='max'?'35':preset==='high'?'20':preset==='small'?'8':'12';
+ args.push('-c:v','libx264','-preset','medium','-crf',crf,'-maxrate',rate+'M','-bufsize',(Number(rate)*2)+'M','-pix_fmt','yuv420p');
+ const fps=$('fps').value;if(fps!=='source')args.push('-r',fps);
+ const filters=[];
+ const res=$('resolution').value;if(res!=='source'){const h=Number(res);filters.push(`scale=w='if(gte(iw,ih),-2,min(iw,${h}))':h='if(gte(iw,ih),min(ih,${h}),-2)':force_original_aspect_ratio=decrease`)}
+ if($('sharpen').checked)filters.push('unsharp=5:5:0.45:3:3:0.0');
+ if(filters.length)args.push('-vf',filters.join(','));
+ if($('audio').checked)args.push('-c:a','aac','-b:a','192k','-ar','48000');else args.push('-c:a','copy');
+ args.push('-f','mp4',outName);
+ }
+ setStatus('جارٍ الترميز محلياً...',10);await ffmpeg.exec(args);if(abort)return;
+ const data=await ffmpeg.readFile(outName);const blob=new Blob([data.buffer],{type:'video/mp4'});outputUrl=URL.createObjectURL(blob);$('download').href=outputUrl;$('resultInfo').textContent='الحجم النهائي: '+fmt(blob.size)+' • MP4';$('result').classList.add('show');setStatus('اكتملت المعالجة بنجاح',100);
+ }catch(err){if(!abort){console.error(err);setStatus('تعذرت المعالجة: '+(err?.message||'خطأ غير معروف')+'. جرّب ملفاً أصغر أو استخدم متصفح كمبيوتر.');}}
+ finally{$('cancel').disabled=true;$('start').disabled=!selected}
+};
+</script>
+</body></html>
